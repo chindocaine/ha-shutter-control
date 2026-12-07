@@ -1,0 +1,13 @@
+{
+  "domain": "shutter_control",
+  "name": "Shutter Control",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["sun"],
+  "documentation": "https://github.com/chindocaine/ha-shutter-control",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/chindocaine/ha-shutter-control/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

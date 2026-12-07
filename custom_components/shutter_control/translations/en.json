@@ -1,0 +1,249 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a window",
+        "description": "Pick the shutters this entry controls. Everything else has working defaults and can be fine-tuned later via Configure.",
+        "data": {
+          "name": "Name",
+          "covers": "Covers"
+        },
+        "data_description": {
+          "covers": "One or more shutters that always move together."
+        }
+      },
+      "schedule": {
+        "title": "Schedule and positions",
+        "description": "When to open and close, and how far. Offset and earliest/latest only apply to sunrise and sunset. The time and helper fields are only used with the matching trigger.",
+        "sections": {
+          "morning": {
+            "name": "Morning: open",
+            "data": {
+              "trigger": "Trigger",
+              "offset": "Offset",
+              "earliest": "Not earlier than",
+              "latest": "Not later than",
+              "time": "Fixed time",
+              "helper": "Time helper",
+              "position": "Open position"
+            },
+            "data_description": {
+              "offset": "Minutes after (+) or before (-) the sun event.",
+              "earliest": "Optional limit for sunrise/sunset triggers.",
+              "latest": "Optional limit for sunrise/sunset triggers.",
+              "time": "Used when the trigger is \"Fixed time\".",
+              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "position": "0 % is closed, 100 % is fully open."
+            }
+          },
+          "evening": {
+            "name": "Evening: close",
+            "data": {
+              "trigger": "Trigger",
+              "offset": "Offset",
+              "earliest": "Not earlier than",
+              "latest": "Not later than",
+              "time": "Fixed time",
+              "helper": "Time helper",
+              "position": "Closed position"
+            },
+            "data_description": {
+              "offset": "Minutes after (+) or before (-) the sun event.",
+              "earliest": "Optional limit for sunrise/sunset triggers.",
+              "latest": "Optional limit for sunrise/sunset triggers.",
+              "time": "Used when the trigger is \"Fixed time\".",
+              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "position": "0 % is closed, 100 % is fully open."
+            }
+          }
+        }
+      },
+      "reconfigure": {
+        "title": "Name and covers",
+        "data": {
+          "name": "Name",
+          "covers": "Covers"
+        }
+      }
+    },
+    "error": {
+      "no_covers": "Select at least one cover.",
+      "time_required": "Choose a fixed time for the trigger \"Fixed time\".",
+      "helper_required": "Choose a time helper for the trigger \"Time helper\".",
+      "earliest_after_latest": "\"Not earlier than\" must be before \"Not later than\".",
+      "open_after_close": "The open time must be before the close time.",
+      "heat_entity_required": "Select the block-the-sun helper.",
+      "azimuth_required": "Enter both azimuth values.",
+      "same_azimuth": "Start and stop azimuth must differ.",
+      "xmas_entity_required": "Select the Christmas mode helper."
+    },
+    "abort": {
+      "reconfigure_successful": "Settings updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure",
+        "menu_options": {
+          "schedule": "Schedule and positions",
+          "heat": "Heat protection",
+          "christmas": "Christmas",
+          "advanced": "Advanced"
+        }
+      },
+      "schedule": {
+        "title": "Schedule and positions",
+        "description": "When to open and close, and how far. Offset and earliest/latest only apply to sunrise and sunset. The time and helper fields are only used with the matching trigger.",
+        "sections": {
+          "morning": {
+            "name": "Morning: open",
+            "data": {
+              "trigger": "Trigger",
+              "offset": "Offset",
+              "earliest": "Not earlier than",
+              "latest": "Not later than",
+              "time": "Fixed time",
+              "helper": "Time helper",
+              "position": "Open position"
+            },
+            "data_description": {
+              "offset": "Minutes after (+) or before (-) the sun event.",
+              "earliest": "Optional limit for sunrise/sunset triggers.",
+              "latest": "Optional limit for sunrise/sunset triggers.",
+              "time": "Used when the trigger is \"Fixed time\".",
+              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "position": "0 % is closed, 100 % is fully open."
+            }
+          },
+          "evening": {
+            "name": "Evening: close",
+            "data": {
+              "trigger": "Trigger",
+              "offset": "Offset",
+              "earliest": "Not earlier than",
+              "latest": "Not later than",
+              "time": "Fixed time",
+              "helper": "Time helper",
+              "position": "Closed position"
+            },
+            "data_description": {
+              "offset": "Minutes after (+) or before (-) the sun event.",
+              "earliest": "Optional limit for sunrise/sunset triggers.",
+              "latest": "Optional limit for sunrise/sunset triggers.",
+              "time": "Used when the trigger is \"Fixed time\".",
+              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "position": "0 % is closed, 100 % is fully open."
+            }
+          }
+        }
+      },
+      "heat": {
+        "title": "Heat protection",
+        "description": "While your helper says the sun needs to be blocked and the sun is within the azimuth range below, the shutters move to the heat position.",
+        "data": {
+          "heat_enabled": "Enable heat protection",
+          "heat_entity": "Block-the-sun helper",
+          "heat_azimuth_start": "Sun starts hitting the window at",
+          "heat_azimuth_stop": "Sun stops hitting the window at",
+          "heat_position": "Heat position"
+        },
+        "data_description": {
+          "heat_entity": "A binary sensor, input boolean or switch that is on when the sun should be blocked.",
+          "heat_azimuth_start": "Azimuth in degrees (0 = north, 90 = east, 180 = south, 270 = west).",
+          "heat_azimuth_stop": "May be smaller than the start value to wrap through north.",
+          "heat_position": "0 % is closed, 100 % is fully open."
+        }
+      },
+      "christmas": {
+        "title": "Christmas",
+        "description": "Keep the shutters open while Christmas lights are on. Without lights assigned, Christmas mode is ignored for this window.",
+        "data": {
+          "xmas_enabled": "Keep shutters open while lights are on",
+          "xmas_entity": "Christmas mode helper",
+          "xmas_lights": "Lights in this window",
+          "xmas_override_morning": "Override morning opening",
+          "xmas_override_evening": "Override evening closing",
+          "xmas_position": "Christmas position"
+        },
+        "data_description": {
+          "xmas_override_morning": "Lights switching on before the open time open the shutters early.",
+          "xmas_override_evening": "Lights that are on at closing time keep the shutters open until they go off.",
+          "xmas_position": "Optional. Leave empty to use the open position."
+        }
+      },
+      "advanced": {
+        "title": "Advanced",
+        "data": {
+          "min_interval": "Minimum time between heat moves",
+          "pending_max_age": "Drop pending moves older than",
+          "sun_entity": "Sun entity"
+        },
+        "data_description": {
+          "min_interval": "Also the quiet period before the evening close: no heat moves happen in that last stretch. 0 disables both.",
+          "pending_max_age": "For covers that were offline when a move was due.",
+          "sun_entity": "Used to read the sun azimuth."
+        }
+      }
+    },
+    "error": {
+      "no_covers": "Select at least one cover.",
+      "time_required": "Choose a fixed time for the trigger \"Fixed time\".",
+      "helper_required": "Choose a time helper for the trigger \"Time helper\".",
+      "earliest_after_latest": "\"Not earlier than\" must be before \"Not later than\".",
+      "open_after_close": "The open time must be before the close time.",
+      "heat_entity_required": "Select the block-the-sun helper.",
+      "azimuth_required": "Enter both azimuth values.",
+      "same_azimuth": "Start and stop azimuth must differ.",
+      "xmas_entity_required": "Select the Christmas mode helper."
+    }
+  },
+  "selector": {
+    "trigger": {
+      "options": {
+        "sunrise": "Sunrise",
+        "sunset": "Sunset",
+        "time": "Fixed time",
+        "helper": "Time helper"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "automation": {
+        "name": "Automation"
+      }
+    },
+    "button": {
+      "apply_now": {
+        "name": "Apply now"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "night": "Night",
+          "day": "Day",
+          "heat_protection": "Heat protection",
+          "christmas_hold": "Christmas hold",
+          "disabled": "Automation off"
+        },
+        "state_attributes": {
+          "manual_override": {
+            "name": "Manual override"
+          },
+          "target_mode": {
+            "name": "Target mode"
+          },
+          "delayed_until": {
+            "name": "Delayed until"
+          }
+        }
+      },
+      "next_change": {
+        "name": "Next change"
+      }
+    }
+  }
+}

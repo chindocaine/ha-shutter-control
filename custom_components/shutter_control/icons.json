@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "button": {"apply_now": {"default": "mdi:play-circle-outline"}},
+    "sensor": {
+      "mode": {
+        "default": "mdi:window-shutter",
+        "state": {
+          "night": "mdi:weather-night",
+          "day": "mdi:white-balance-sunny",
+          "heat_protection": "mdi:sun-thermometer",
+          "christmas_hold": "mdi:string-lights",
+          "disabled": "mdi:hand-back-right"
+        }
+      },
+      "next_change": {"default": "mdi:clock-outline"}
+    },
+    "switch": {"automation": {"default": "mdi:robot"}}
+  }
+}

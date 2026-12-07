@@ -1,0 +1,249 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fenster hinzufügen",
+        "description": "Wähle die Rollläden, die dieser Eintrag steuert. Alles andere hat funktionierende Standardwerte und kann später über Konfigurieren angepasst werden.",
+        "data": {
+          "name": "Name",
+          "covers": "Rollläden"
+        },
+        "data_description": {
+          "covers": "Ein oder mehrere Rollläden, die sich immer gemeinsam bewegen."
+        }
+      },
+      "schedule": {
+        "title": "Zeitplan und Positionen",
+        "description": "Wann geöffnet und geschlossen wird und wie weit. Versatz und Frühestens/Spätestens gelten nur für Sonnenaufgang und Sonnenuntergang. Zeit- und Helfer-Felder werden nur beim passenden Auslöser verwendet.",
+        "sections": {
+          "morning": {
+            "name": "Morgens: öffnen",
+            "data": {
+              "trigger": "Auslöser",
+              "offset": "Versatz",
+              "earliest": "Nicht früher als",
+              "latest": "Nicht später als",
+              "time": "Feste Uhrzeit",
+              "helper": "Zeit-Helfer",
+              "position": "Position offen"
+            },
+            "data_description": {
+              "offset": "Minuten nach (+) oder vor (-) dem Sonnenereignis.",
+              "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "latest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
+              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "position": "0 % ist geschlossen, 100 % ist ganz offen."
+            }
+          },
+          "evening": {
+            "name": "Abends: schließen",
+            "data": {
+              "trigger": "Auslöser",
+              "offset": "Versatz",
+              "earliest": "Nicht früher als",
+              "latest": "Nicht später als",
+              "time": "Feste Uhrzeit",
+              "helper": "Zeit-Helfer",
+              "position": "Position geschlossen"
+            },
+            "data_description": {
+              "offset": "Minuten nach (+) oder vor (-) dem Sonnenereignis.",
+              "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "latest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
+              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "position": "0 % ist geschlossen, 100 % ist ganz offen."
+            }
+          }
+        }
+      },
+      "reconfigure": {
+        "title": "Name und Rollläden",
+        "data": {
+          "name": "Name",
+          "covers": "Rollläden"
+        }
+      }
+    },
+    "error": {
+      "no_covers": "Wähle mindestens einen Rollladen.",
+      "time_required": "Wähle eine feste Uhrzeit für den Auslöser \"Feste Uhrzeit\".",
+      "helper_required": "Wähle einen Zeit-Helfer für den Auslöser \"Zeit-Helfer\".",
+      "earliest_after_latest": "\"Nicht früher als\" muss vor \"Nicht später als\" liegen.",
+      "open_after_close": "Die Öffnungszeit muss vor der Schließzeit liegen.",
+      "heat_entity_required": "Wähle den Helfer \"Sonne abhalten\".",
+      "azimuth_required": "Gib beide Azimutwerte an.",
+      "same_azimuth": "Start- und Stopp-Azimut müssen sich unterscheiden.",
+      "xmas_entity_required": "Wähle den Weihnachtsmodus-Helfer."
+    },
+    "abort": {
+      "reconfigure_successful": "Einstellungen aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurieren",
+        "menu_options": {
+          "schedule": "Zeitplan und Positionen",
+          "heat": "Hitzeschutz",
+          "christmas": "Weihnachten",
+          "advanced": "Erweitert"
+        }
+      },
+      "schedule": {
+        "title": "Zeitplan und Positionen",
+        "description": "Wann geöffnet und geschlossen wird und wie weit. Versatz und Frühestens/Spätestens gelten nur für Sonnenaufgang und Sonnenuntergang. Zeit- und Helfer-Felder werden nur beim passenden Auslöser verwendet.",
+        "sections": {
+          "morning": {
+            "name": "Morgens: öffnen",
+            "data": {
+              "trigger": "Auslöser",
+              "offset": "Versatz",
+              "earliest": "Nicht früher als",
+              "latest": "Nicht später als",
+              "time": "Feste Uhrzeit",
+              "helper": "Zeit-Helfer",
+              "position": "Position offen"
+            },
+            "data_description": {
+              "offset": "Minuten nach (+) oder vor (-) dem Sonnenereignis.",
+              "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "latest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
+              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "position": "0 % ist geschlossen, 100 % ist ganz offen."
+            }
+          },
+          "evening": {
+            "name": "Abends: schließen",
+            "data": {
+              "trigger": "Auslöser",
+              "offset": "Versatz",
+              "earliest": "Nicht früher als",
+              "latest": "Nicht später als",
+              "time": "Feste Uhrzeit",
+              "helper": "Zeit-Helfer",
+              "position": "Position geschlossen"
+            },
+            "data_description": {
+              "offset": "Minuten nach (+) oder vor (-) dem Sonnenereignis.",
+              "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "latest": "Optionale Grenze für Sonnenauf-/untergang.",
+              "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
+              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "position": "0 % ist geschlossen, 100 % ist ganz offen."
+            }
+          }
+        }
+      },
+      "heat": {
+        "title": "Hitzeschutz",
+        "description": "Solange dein Helfer meldet, dass die Sonne abgehalten werden soll, und die Sonne im unten angegebenen Azimutbereich steht, fahren die Rollläden in die Hitzeschutz-Position.",
+        "data": {
+          "heat_enabled": "Hitzeschutz aktivieren",
+          "heat_entity": "Helfer \"Sonne abhalten\"",
+          "heat_azimuth_start": "Sonne trifft das Fenster ab",
+          "heat_azimuth_stop": "Sonne trifft das Fenster bis",
+          "heat_position": "Hitzeschutz-Position"
+        },
+        "data_description": {
+          "heat_entity": "Ein Binärsensor, Input-Boolean oder Schalter, der an ist, wenn die Sonne abgehalten werden soll.",
+          "heat_azimuth_start": "Azimut in Grad (0 = Nord, 90 = Ost, 180 = Süd, 270 = West).",
+          "heat_azimuth_stop": "Darf kleiner als der Startwert sein, um über Norden zu laufen.",
+          "heat_position": "0 % ist geschlossen, 100 % ist ganz offen."
+        }
+      },
+      "christmas": {
+        "title": "Weihnachten",
+        "description": "Rollläden offen lassen, solange Weihnachtsbeleuchtung an ist. Ohne zugeordnete Lichter wird der Weihnachtsmodus für dieses Fenster ignoriert.",
+        "data": {
+          "xmas_enabled": "Rollläden offen lassen, solange Lichter an sind",
+          "xmas_entity": "Weihnachtsmodus-Helfer",
+          "xmas_lights": "Lichter an diesem Fenster",
+          "xmas_override_morning": "Öffnen am Morgen überschreiben",
+          "xmas_override_evening": "Schließen am Abend überschreiben",
+          "xmas_position": "Weihnachts-Position"
+        },
+        "data_description": {
+          "xmas_override_morning": "Lichter, die vor der Öffnungszeit angehen, öffnen die Rollläden früher.",
+          "xmas_override_evening": "Lichter, die zur Schließzeit an sind, halten die Rollläden offen, bis sie ausgehen.",
+          "xmas_position": "Optional. Leer lassen, um die Position \"offen\" zu verwenden."
+        }
+      },
+      "advanced": {
+        "title": "Erweitert",
+        "data": {
+          "min_interval": "Mindestabstand zwischen Hitzeschutz-Fahrten",
+          "pending_max_age": "Ausstehende Fahrten verwerfen nach",
+          "sun_entity": "Sonnen-Entität"
+        },
+        "data_description": {
+          "min_interval": "Gilt auch als Ruhezeit vor dem abendlichen Schließen: In dieser letzten Zeitspanne gibt es keine Hitzeschutz-Fahrten. 0 deaktiviert beides.",
+          "pending_max_age": "Für Rollläden, die offline waren, als eine Fahrt fällig war.",
+          "sun_entity": "Wird zum Lesen des Sonnen-Azimuts verwendet."
+        }
+      }
+    },
+    "error": {
+      "no_covers": "Wähle mindestens einen Rollladen.",
+      "time_required": "Wähle eine feste Uhrzeit für den Auslöser \"Feste Uhrzeit\".",
+      "helper_required": "Wähle einen Zeit-Helfer für den Auslöser \"Zeit-Helfer\".",
+      "earliest_after_latest": "\"Nicht früher als\" muss vor \"Nicht später als\" liegen.",
+      "open_after_close": "Die Öffnungszeit muss vor der Schließzeit liegen.",
+      "heat_entity_required": "Wähle den Helfer \"Sonne abhalten\".",
+      "azimuth_required": "Gib beide Azimutwerte an.",
+      "same_azimuth": "Start- und Stopp-Azimut müssen sich unterscheiden.",
+      "xmas_entity_required": "Wähle den Weihnachtsmodus-Helfer."
+    }
+  },
+  "selector": {
+    "trigger": {
+      "options": {
+        "sunrise": "Sonnenaufgang",
+        "sunset": "Sonnenuntergang",
+        "time": "Feste Uhrzeit",
+        "helper": "Zeit-Helfer"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "automation": {
+        "name": "Automatik"
+      }
+    },
+    "button": {
+      "apply_now": {
+        "name": "Jetzt anwenden"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "night": "Nacht",
+          "day": "Tag",
+          "heat_protection": "Hitzeschutz",
+          "christmas_hold": "Weihnachten (offen)",
+          "disabled": "Automatik aus"
+        },
+        "state_attributes": {
+          "manual_override": {
+            "name": "Manuell übersteuert"
+          },
+          "target_mode": {
+            "name": "Zielmodus"
+          },
+          "delayed_until": {
+            "name": "Verzögert bis"
+          }
+        }
+      },
+      "next_change": {
+        "name": "Nächste Änderung"
+      }
+    }
+  }
+}
