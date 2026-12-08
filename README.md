@@ -8,7 +8,7 @@ Requires a current Home Assistant release (2026.10 or newer).
 
 | Feature | Behavior |
 |---|---|
-| **Open in the morning, close in the evening** | Trigger by sunrise, sunset, a fixed time, or a time helper (`input_datetime` / `time`). Sun triggers support an offset and optional "not earlier / not later than" limits. Open and closed positions are percentages. |
+| **Open in the morning, close in the evening** | Trigger by sunrise, sunset, a fixed time, or a time helper (`input_datetime` / `time` / `sensor`, e.g. a template sensor). Sun triggers support an offset and optional "not earlier / not later than" limits. Open and closed positions are percentages. |
 | **Heat protection** | While your "block the sun" helper is on **and** the sun's azimuth is within the window's range, the shutter moves to the heat position. Only active between opening and closing. If it's already needed at opening time, the shutter goes straight to the heat position. |
 | **Christmas lights** | While Christmas mode is on and any assigned light is on, the shutter stays open. Per window you can choose whether this overrides the morning opening and/or the evening closing, and use an optional separate position. Windows without assigned lights ignore Christmas mode. |
 | **Manual control** | Always possible, via the Shelly buttons or Home Assistant. The automation only moves a shutter when its *target changes* (a time is reached, the sun enters or leaves the range, a light goes off, ...). A manual position therefore stays until the next such change. |

@@ -32,7 +32,7 @@
               "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
               "latest": "Optionale Grenze für Sonnenauf-/untergang.",
               "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
-              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "helper": "Eine input_datetime-, time- oder sensor-Entität (z. B. Template-Sensor). Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
               "position": "0 % ist geschlossen, 100 % ist ganz offen."
             }
           },
@@ -52,7 +52,7 @@
               "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
               "latest": "Optionale Grenze für Sonnenauf-/untergang.",
               "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
-              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "helper": "Eine input_datetime-, time- oder sensor-Entität (z. B. Template-Sensor). Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
               "position": "0 % ist geschlossen, 100 % ist ganz offen."
             }
           }
@@ -112,7 +112,7 @@
               "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
               "latest": "Optionale Grenze für Sonnenauf-/untergang.",
               "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
-              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "helper": "Eine input_datetime-, time- oder sensor-Entität (z. B. Template-Sensor). Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
               "position": "0 % ist geschlossen, 100 % ist ganz offen."
             }
           },
@@ -132,7 +132,7 @@
               "earliest": "Optionale Grenze für Sonnenauf-/untergang.",
               "latest": "Optionale Grenze für Sonnenauf-/untergang.",
               "time": "Wird beim Auslöser \"Feste Uhrzeit\" verwendet.",
-              "helper": "Eine input_datetime- oder time-Entität. Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
+              "helper": "Eine input_datetime-, time- oder sensor-Entität (z. B. Template-Sensor). Wird beim Auslöser \"Zeit-Helfer\" verwendet.",
               "position": "0 % ist geschlossen, 100 % ist ganz offen."
             }
           }

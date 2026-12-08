@@ -32,7 +32,7 @@
               "earliest": "Optional limit for sunrise/sunset triggers.",
               "latest": "Optional limit for sunrise/sunset triggers.",
               "time": "Used when the trigger is \"Fixed time\".",
-              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "helper": "An input_datetime, time or sensor (e.g. template sensor) entity. Used when the trigger is \"Time helper\".",
               "position": "0 % is closed, 100 % is fully open."
             }
           },
@@ -52,7 +52,7 @@
               "earliest": "Optional limit for sunrise/sunset triggers.",
               "latest": "Optional limit for sunrise/sunset triggers.",
               "time": "Used when the trigger is \"Fixed time\".",
-              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "helper": "An input_datetime, time or sensor (e.g. template sensor) entity. Used when the trigger is \"Time helper\".",
               "position": "0 % is closed, 100 % is fully open."
             }
           }
@@ -112,7 +112,7 @@
               "earliest": "Optional limit for sunrise/sunset triggers.",
               "latest": "Optional limit for sunrise/sunset triggers.",
               "time": "Used when the trigger is \"Fixed time\".",
-              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "helper": "An input_datetime, time or sensor (e.g. template sensor) entity. Used when the trigger is \"Time helper\".",
               "position": "0 % is closed, 100 % is fully open."
             }
           },
@@ -132,7 +132,7 @@
               "earliest": "Optional limit for sunrise/sunset triggers.",
               "latest": "Optional limit for sunrise/sunset triggers.",
               "time": "Used when the trigger is \"Fixed time\".",
-              "helper": "An input_datetime or time entity. Used when the trigger is \"Time helper\".",
+              "helper": "An input_datetime, time or sensor (e.g. template sensor) entity. Used when the trigger is \"Time helper\".",
               "position": "0 % is closed, 100 % is fully open."
             }
           }

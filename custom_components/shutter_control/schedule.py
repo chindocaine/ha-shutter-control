@@ -24,6 +24,8 @@ def helper_time(hass: HomeAssistant, entity_id: str | None) -> time | None:
     if (parsed := dt_util.parse_time(state.state)) is not None:
         return parsed
     if (moment := dt_util.parse_datetime(state.state)) is not None:
+        if moment.tzinfo is not None:
+            moment = dt_util.as_local(moment)
         return moment.time()
     return None
 

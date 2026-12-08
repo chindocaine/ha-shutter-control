@@ -119,7 +119,7 @@ def _schedule_schema() -> vol.Schema:
                     vol.Optional(FIELD_LATEST): TimeSelector(),
                     vol.Optional(FIELD_TIME): TimeSelector(),
                     vol.Optional(FIELD_HELPER): EntitySelector(
-                        EntitySelectorConfig(domain=["input_datetime", "time"])
+                        EntitySelectorConfig(domain=["input_datetime", "time", "sensor"])
                     ),
                     vol.Required(FIELD_POSITION): _percent(),
                 }
