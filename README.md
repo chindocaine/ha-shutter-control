@@ -10,7 +10,7 @@ Requires a current Home Assistant release (2026.10 or newer).
 |---|---|
 | **Open in the morning, close in the evening** | Trigger by sunrise, sunset, a fixed time, or a time helper (`input_datetime` / `time` / `sensor`, e.g. a template sensor). Sun triggers support an offset and optional "not earlier / not later than" limits. Open and closed positions are percentages. |
 | **Heat protection** | While your "block the sun" helper is on **and** the sun's azimuth is within the window's range, the shutter moves to the heat position. Only active between opening and closing. If it's already needed at opening time, the shutter goes straight to the heat position. |
-| **Christmas lights** | While Christmas mode is on and any assigned light is on, the shutter stays open. Per window you can choose whether this overrides the morning opening and/or the evening closing, and use an optional separate position. Windows without assigned lights ignore Christmas mode. |
+| **Christmas lights** | While Christmas mode is on and any assigned light is on, the shutter stays open. Per window you can choose whether this overrides the morning opening and/or the evening closing, and use an optional separate position. Alternatively, set a fixed start and end time (for lights on a classic timer switch): while Christmas mode is on, the shutter opens at the start time instead of the open time and stays open after closing until the end time (same day, so before midnight). Windows with neither lights nor times ignore Christmas mode. |
 | **Manual control** | Always possible, via the Shelly buttons or Home Assistant. The automation only moves a shutter when its *target changes* (a time is reached, the sun enters or leaves the range, a light goes off, ...). A manual position therefore stays until the next such change. |
 | **Automation switch** | Per window. Off = fully manual. Turning it on applies the current target immediately. |
 
@@ -29,7 +29,7 @@ Fine-tune later with **Configure** on the entry:
 
 - **Schedule and positions**: triggers, offsets, limits, positions.
 - **Heat protection**: helper entity, azimuth start/stop (may wrap through north, e.g. 330 to 30), heat position.
-- **Christmas**: Christmas mode helper, lights, morning/evening override, optional position.
+- **Christmas**: Christmas mode helper, lights or fixed start/end times, morning/evening override, optional position.
 - **Advanced**: minimum time between heat moves, offline-cover cutoff, sun entity.
 
 When you add a second entry, shared values (heat helper, Christmas helper, advanced values) are pre-filled from the most recently created entry.

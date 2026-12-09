@@ -157,16 +157,20 @@
       },
       "christmas": {
         "title": "Weihnachten",
-        "description": "Rollläden offen lassen, solange Weihnachtsbeleuchtung an ist. Ohne zugeordnete Lichter wird der Weihnachtsmodus für dieses Fenster ignoriert.",
+        "description": "Rollläden offen lassen, solange Weihnachtsbeleuchtung an ist. Ohne zugeordnete Lichter oder Zeiten wird der Weihnachtsmodus für dieses Fenster ignoriert. Alternativ können feste Start-/Endzeiten gesetzt werden (für Lichter an einer Zeitschaltuhr).",
         "data": {
           "xmas_enabled": "Rollläden offen lassen, solange Lichter an sind",
           "xmas_entity": "Weihnachtsmodus-Helfer",
           "xmas_lights": "Lichter an diesem Fenster",
+          "xmas_start": "Startzeit der Beleuchtung",
+          "xmas_end": "Endzeit der Beleuchtung",
           "xmas_override_morning": "Öffnen am Morgen überschreiben",
           "xmas_override_evening": "Schließen am Abend überschreiben",
           "xmas_position": "Weihnachts-Position"
         },
         "data_description": {
+          "xmas_start": "Optional, Alternative zu Lichtern: für Beleuchtung an einer klassischen Zeitschaltuhr. Bei aktivem Weihnachtsmodus öffnen die Rollläden zu dieser Zeit statt zur Öffnungszeit. Leer lassen, um die Lichter zu verwenden.",
+          "xmas_end": "Optional, Alternative zu Lichtern: bei aktivem Weihnachtsmodus bleiben die Rollläden nach dem Schließen bis zu dieser Zeit offen (am selben Tag, also eine Zeit vor Mitternacht).",
           "xmas_override_morning": "Lichter, die vor der Öffnungszeit angehen, öffnen die Rollläden früher.",
           "xmas_override_evening": "Lichter, die zur Schließzeit an sind, halten die Rollläden offen, bis sie ausgehen.",
           "xmas_position": "Optional. Leer lassen, um die Position \"offen\" zu verwenden."

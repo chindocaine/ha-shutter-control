@@ -49,6 +49,8 @@ CONF_XMAS_LIGHTS = "xmas_lights"
 CONF_XMAS_OVERRIDE_MORNING = "xmas_override_morning"
 CONF_XMAS_OVERRIDE_EVENING = "xmas_override_evening"
 CONF_XMAS_POSITION = "xmas_position"
+CONF_XMAS_START = "xmas_start"
+CONF_XMAS_END = "xmas_end"
 
 # Advanced
 CONF_MIN_INTERVAL = "min_interval"  # minutes

@@ -157,16 +157,20 @@
       },
       "christmas": {
         "title": "Christmas",
-        "description": "Keep the shutters open while Christmas lights are on. Without lights assigned, Christmas mode is ignored for this window.",
+        "description": "Keep the shutters open while Christmas lights are on. Without lights or times assigned, Christmas mode is ignored for this window. Alternatively set fixed start/end times (for lights on a timer switch).",
         "data": {
           "xmas_enabled": "Keep shutters open while lights are on",
           "xmas_entity": "Christmas mode helper",
           "xmas_lights": "Lights in this window",
+          "xmas_start": "Lights start time",
+          "xmas_end": "Lights end time",
           "xmas_override_morning": "Override morning opening",
           "xmas_override_evening": "Override evening closing",
           "xmas_position": "Christmas position"
         },
         "data_description": {
+          "xmas_start": "Optional, alternative to lights: for lights on a classic timer switch. While Christmas mode is on, the shutters open at this time instead of the open time. Leave empty to use the lights.",
+          "xmas_end": "Optional, alternative to lights: while Christmas mode is on, the shutters stay open after closing until this time (same day, so use a time before midnight).",
           "xmas_override_morning": "Lights switching on before the open time open the shutters early.",
           "xmas_override_evening": "Lights that are on at closing time keep the shutters open until they go off.",
           "xmas_position": "Optional. Leave empty to use the open position."

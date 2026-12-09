@@ -41,11 +41,13 @@ from .const import (
     CONF_PENDING_MAX_AGE,
     CONF_SUN_ENTITY,
     CONF_XMAS_ENABLED,
+    CONF_XMAS_END,
     CONF_XMAS_ENTITY,
     CONF_XMAS_LIGHTS,
     CONF_XMAS_OVERRIDE_EVENING,
     CONF_XMAS_OVERRIDE_MORNING,
     CONF_XMAS_POSITION,
+    CONF_XMAS_START,
     DEFAULT_HEAT_POSITION,
     DEFAULT_MIN_INTERVAL,
     DEFAULT_NIGHT_POSITION,
@@ -405,7 +407,13 @@ class ShutterControlOptionsFlow(OptionsFlowWithReload):
                     updates[CONF_XMAS_POSITION] = int(updates[CONF_XMAS_POSITION])
                 return self._save(
                     updates,
-                    remove=(CONF_XMAS_ENTITY, CONF_XMAS_LIGHTS, CONF_XMAS_POSITION),
+                    remove=(
+                        CONF_XMAS_ENTITY,
+                        CONF_XMAS_LIGHTS,
+                        CONF_XMAS_POSITION,
+                        CONF_XMAS_START,
+                        CONF_XMAS_END,
+                    ),
                 )
         schema = vol.Schema(
             {
@@ -416,6 +424,8 @@ class ShutterControlOptionsFlow(OptionsFlowWithReload):
                 vol.Optional(CONF_XMAS_LIGHTS): EntitySelector(
                     EntitySelectorConfig(domain=["light", "switch"], multiple=True)
                 ),
+                vol.Optional(CONF_XMAS_START): TimeSelector(),
+                vol.Optional(CONF_XMAS_END): TimeSelector(),
                 vol.Required(CONF_XMAS_OVERRIDE_MORNING, default=True): BooleanSelector(),
                 vol.Required(CONF_XMAS_OVERRIDE_EVENING, default=True): BooleanSelector(),
                 vol.Optional(CONF_XMAS_POSITION): _percent(),

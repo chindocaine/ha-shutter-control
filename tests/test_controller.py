@@ -382,3 +382,38 @@ async def test_sunrise_offset_and_clamp(hass, freezer, setup_env):
     assert calls == []
     await go_to(hass, freezer, local(8, 46))
     assert positions(calls) == [100]
+
+
+XMAS_TIMED = {
+    "xmas_enabled": True,
+    "xmas_entity": "input_boolean.xmas",
+    "xmas_start": "05:30:00",
+    "xmas_end": "23:30:00",
+}
+
+
+async def test_christmas_fixed_end_holds_evening_until_end_time(hass, freezer, setup_env):
+    calls = setup_env
+    hass.states.async_set("input_boolean.xmas", "on")
+    await setup(hass, freezer, local(21), entry=make_entry(XMAS_TIMED), position=100)
+    await go_to(hass, freezer, local(22, 1))
+    assert calls == []
+    assert mode(hass).state == "christmas_hold"
+    await go_to(hass, freezer, local(23, 31))
+    assert positions(calls) == [0]
+
+
+async def test_christmas_fixed_start_opens_before_open_time(hass, freezer, setup_env):
+    calls = setup_env
+    hass.states.async_set("input_boolean.xmas", "on")
+    await setup(hass, freezer, local(5), entry=make_entry(XMAS_TIMED))
+    await go_to(hass, freezer, local(5, 31))
+    assert positions(calls) == [100]
+
+
+async def test_christmas_fixed_times_ignored_when_mode_off(hass, freezer, setup_env):
+    calls = setup_env
+    hass.states.async_set("input_boolean.xmas", "off")
+    await setup(hass, freezer, local(21), entry=make_entry(XMAS_TIMED), position=100)
+    await go_to(hass, freezer, local(22, 1))
+    assert positions(calls) == [0]

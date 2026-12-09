@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from typing import Any
 
 from homeassistant.components.cover import (
@@ -237,6 +237,11 @@ class ShutterController:
                 moment = resolve_trigger(self.hass, trigger, day)
                 if moment is not None and moment > now:
                     candidates.append(moment)
+        s = self.settings
+        if s.xmas_enabled and s.xmas_timed and self._is_on(s.xmas_entity):
+            for offset in (0, 1):
+                day = now.date() + timedelta(days=offset)
+                candidates.extend(m for m in self._xmas_window(day) if m is not None and m > now)
         self.next_change = min(candidates) if candidates else None
         if self.next_change is not None:
             self._boundary_unsub = async_track_point_in_utc_time(
@@ -263,7 +268,7 @@ class ShutterController:
                 return
         elif old is not None and new is not None and old.state == new.state:
             return
-        if entity_id in (s.open.helper, s.close.helper):
+        if entity_id in (s.open.helper, s.close.helper, s.xmas_entity):
             self._reschedule_boundary()
         self._schedule_evaluation()
 
@@ -332,6 +337,16 @@ class ShutterController:
         return state is not None and state.state == STATE_ON
 
     @callback
+    def _xmas_window(self, day: date) -> tuple[datetime | None, datetime | None]:
+        """Return the fixed Christmas start/end as local datetimes for a day."""
+        s = self.settings
+
+        def at(value: time | None) -> datetime | None:
+            return None if value is None else dt_util.as_local(datetime.combine(day, value))
+
+        return at(s.xmas_start), at(s.xmas_end)
+
+    @callback
     def _compute(self, now: datetime) -> _Computed | None:
         s = self.settings
         open_at = resolve_trigger(self.hass, s.open, now.date())
@@ -353,20 +368,29 @@ class ShutterController:
 
         heat_wanted = s.heat_enabled and self._is_on(s.heat_entity)
         in_range = s.heat_enabled and self._sun_in_range(self.hass.states.get(s.sun_entity))
-        xmas = (
-            s.xmas_enabled
-            and bool(s.xmas_lights)
-            and self._is_on(s.xmas_entity)
-            and any(self._is_on(light) for light in s.xmas_lights)
-        )
+        hold_morning = hold_evening = False
+        if s.xmas_enabled and self._is_on(s.xmas_entity):
+            if s.xmas_timed:
+                # Fixed times (lights on a classic timer): extend the day mode
+                # from the start time until opening, and from closing until the end time.
+                start_at, end_at = self._xmas_window(now.date())
+                hold_morning = (
+                    s.xmas_override_morning and start_at is not None and start_at <= now < open_at
+                )
+                hold_evening = (
+                    s.xmas_override_evening and end_at is not None and close_at <= now < end_at
+                )
+            elif s.xmas_lights and any(self._is_on(light) for light in s.xmas_lights):
+                hold_morning = s.xmas_override_morning
+                hold_evening = s.xmas_override_evening
         phase = decide_phase(
             now=now,
             open_at=open_at,
             close_at=close_at,
             heat_wanted=heat_wanted,
             sun_in_range=in_range,
-            hold_morning=xmas and s.xmas_override_morning,
-            hold_evening=xmas and s.xmas_override_evening,
+            hold_morning=hold_morning,
+            hold_evening=hold_evening,
         )
         return _Computed(phase, open_at, close_at)
 
